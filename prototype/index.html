@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>整体院 幸の間〜SACHINOMA〜 | 女性限定プライベート整体院（愛甲石田駅）</title>
+  <style>
+    /* ===== ベース設定 ===== */
+    :root {
+      --bg-color: #faf8f5;
+      --text-color: #333333;
+      --accent-color: #5c4033; /* ロゴに合う温かみのあるダークブラウン */
+      --accent-hover: #432e24;
+      --sub-bg: #f0ebe3;
+      --line-color: #06c755; /* 公式LINEカラー */
+      --line-hover: #05a847;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.8;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* ===== ヘッダー ===== */
+    header {
+      background-color: var(--white);
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      color: var(--accent-color);
+    }
+
+    .logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    nav a:hover {
+      opacity: 0.7;
+    }
+
+    /* ===== メインビジュアル（ヒーローエリア） ===== */
+    .hero {
+      background: linear-gradient(rgba(45, 32, 24, 0.5), rgba(45, 32, 24, 0.5)),
+                  url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: var(--white);
+      text-align: center;
+      padding: 110px 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.8);
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      letter-spacing: 0.08em;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      letter-spacing: 0.1em;
+      line-height: 1.4;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 4px;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-line {
+      background-color: var(--line-color);
+      border-radius: 30px;
+      padding: 14px 36px;
+      box-shadow: 0 4px 12px rgba(6, 199, 85, 0.25);
+    }
+
+    .btn-line:hover {
+      background-color: var(--line-hover);
+    }
+
+    /* ===== 共通セクション ===== */
+    section {
+      padding: 64px 20px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 1.6rem;
+      color: var(--accent-color);
+      margin-bottom: 40px;
+      letter-spacing: 0.08em;
+    }
+
+    h2 span {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: normal;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ===== コンセプト ===== */
+    .concept {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* ===== メニュー ===== */
+    .menu-bg {
+      background-color: var(--sub-bg);
+    }
+
+    .menu-category-title {
+      font-size: 1.2rem;
+      color: var(--accent-color);
+      border-left: 4px solid var(--accent-color);
+      padding-left: 12px;
+      margin: 32px 0 16px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 24px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .menu-name {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: var(--accent-color);
+    }
+
+    .menu-time {
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: var(--text-color);
+      text-align: right;
+    }
+
+    .menu-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .menu-images img {
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      width: 100%;
+    }
+
+    /* ===== 初回特典・ご予約 ===== */
+    .campaign-box {
+      background-color: var(--white);
+      border: 2px solid var(--accent-color);
+      border-radius: 12px;
+      padding: 40px 24px;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .campaign-badge {
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: var(--white);
+      padding: 6px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .campaign-box h3 {
+      font-size: 1.5rem;
+      color: var(--accent-color);
+      margin-bottom: 12px;
+    }
+
+    .campaign-box p {
+      margin-bottom: 24px;
+    }
+
+    .reserve-note {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 12px;
+    }
+
+    /* ===== プロフィール ===== */
+    .profile-bg {
+      background-color: var(--sub-bg);
+    }
+
+    .profile-container {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .profile-photo {
+      text-align: center;
+    }
+
+    .profile-photo img {
+      width: 240px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      margin-bottom: 16px;
+    }
+
+    .profile-name {
+      font-weight: bold;
+      font-size: 1.15rem;
+      color: var(--accent-color);
+    }
+
+    .profile-role {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .profile-text p {
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .profile-subtitle {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: var(--accent-color);
+      margin: 24px 0 8px;
+      border-bottom: 1px solid #d8cfc4;
+      padding-bottom: 4px;
+    }
+
+    /* ===== 店舗情報・アクセス ===== */
+    .info-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 12px 8px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+      font-size: 0.95rem;
+      vertical-align: top;
+    }
+
+    .info-table th {
+      width: 32%;
+      color: var(--accent-color);
+    }
+
+    .note-small {
+      font-size: 0.8rem;
+      color: #666;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .map-box iframe {
+      width: 100%;
+      height: 300px;
+      border: 0;
+      border-radius: 8px;
+    }
+
+    /* ===== フッター ===== */
+    footer {
+      background-color: var(--accent-color);
+      color: var(--white);
+      text-align: center;
+      padding: 36px 20px;
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      border: 1px solid rgba(255,255,255,0.6);
+      padding: 6px 20px;
+      border-radius: 20px;
+    }
+
+    /* ===== スマホ向け調整（画面幅768px以下） ===== */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav ul {
+        gap: 14px;
+        font-size: 0.85rem;
+      }
+
+      .hero {
+        padding: 80px 16px;
+      }
+
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+
+      .menu-images,
+      .profile-container,
+      .info-container {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-photo img {
+        width: 200px;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="logo">
+      <img src="images/icon.jpg" alt="整体院 幸の間 ロゴ">
+      <span>整体院 幸の間</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#concept">コンセプト</a></li>
+        <li><a href="#menu">メニュー</a></li>
+        <li><a href="#reserve">ご予約</a></li>
+        <li><a href="#profile">プロフィール</a></li>
+        <li><a href="#access">アクセス</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- メインビジュアル -->
+  <div class="hero">
+    <div class="hero-badge">女性限定・完全予約制</div>
+    <h1>忙しい毎日に、<br>少しの余白を。</h1>
+    <p>周りを気にせず自分の身体とゆっくり向き合えるプライベート空間。心と身体を整える時間をお過ごしください。</p>
+    <a href="https://lin.ee/Rkm3ISp" target="_blank" rel="noopener" class="btn btn-line">公式LINEで予約する（初回20％OFF）</a>
+  </div>
+
+  <!-- コンセプト -->
+  <section id="concept">
+    <h2>CONCEPT<span>幸の間について</span></h2>
+    <div class="concept">
+      <p>
+        仕事や家事、日々の生活に追われて、自分の身体を後回しにしていませんか？<br><br>
+        「整体院 幸の間〜SACHINOMA〜」は、愛甲石田駅から徒歩5分の場所にある女性限定プライベート整体院です。不調を感じたときだけでなく、日々頑張っている自分へのご褒美や定期的なメンテナンスとしても、気軽に通っていただける場所を目指しています。
+      </p>
+    </div>
+  </section>
+
+  <!-- メニュー -->
+  <div class="menu-bg">
+    <section id="menu">
+      <h2>MENU<span>施術メニュー・料金</span></h2>
+
+      <h3 class="menu-category-title">整体メニュー</h3>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div>
+            <div class="menu-name">部分ケアコース</div>
+            <div class="menu-time">施術時間：40分</div>
+          </div>
+          <div class="price">6,000円</div>
+        </div>
+        <div class="menu-card">
+          <div>
+            <div class="menu-name">全身バランスコース</div>
+            <div class="menu-time">施術時間：60分</div>
+          </div>
+          <div class="price">8,500円</div>
+        </div>
+        <div class="menu-card">
+          <div>
+            <div class="menu-name">全身じっくりケアコース</div>
+            <div class="menu-time">施術時間：90分</div>
+          </div>
+          <div class="price">12,000円</div>
+        </div>
+      </div>
+
+      <h3 class="menu-category-title">その他メニュー</h3>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div>
+            <div class="menu-name">ヘッドマッサージ</div>
+            <div class="menu-time">施術時間：30分</div>
+          </div>
+          <div class="price">3,500円</div>
+        </div>
+        <div class="menu-card">
+          <div>
+            <div class="menu-name">フットマッサージ</div>
+            <div class="menu-time">施術時間：30分</div>
+          </div>
+          <div class="price">3,500円</div>
+        </div>
+        <div class="menu-card">
+          <div>
+            <div class="menu-name">ハンドマッサージ</div>
+            <div class="menu-time">施術時間：20分</div>
+          </div>
+          <div class="price">2,500円</div>
+        </div>
+      </div>
+
+      <!-- お手元のメニュー表画像を使う場合 -->
+      <div class="menu-images">
+        <img src="images/menu1.jpg" alt="整体メニュー表">
+        <img src="images/menu2.jpg" alt="その他メニュー表">
+      </div>
+    </section>
+  </div>
+
+  <!-- ご予約方法 -->
+  <section id="reserve">
+    <h2>RESERVATION<span>ご予約方法</span></h2>
+    <div class="campaign-box">
+      <div class="campaign-badge">初回限定 20％OFF</div>
+      <h3>初めてご来店いただくお客様限定</h3>
+      <p>
+        施術料金を<strong>20％OFF</strong>でご案内いたします。<br>
+        ご予約・ご相談は公式LINEよりお気軽にご連絡ください。
+      </p>
+      <a href="https://lin.ee/Rkm3ISp" target="_blank" rel="noopener" class="btn btn-line">公式LINEから予約する</a>
+      <p class="reserve-note">※女性限定・完全予約制 ／ ご予約はLINEのみの受付となっております。</p>
+    </div>
+  </section>
+
+  <!-- プロフィール -->
+  <div class="profile-bg">
+    <section id="profile">
+      <h2>PROFILE<span>代表あいさつ・プロフィール</span></h2>
+      <div class="profile-container">
+        <div class="profile-photo">
+          <img src="images/face.jpg" alt="代表 原田幸乃">
+          <div class="profile-name">原田 幸乃<br><span style="font-size:0.85rem; font-weight:normal;">（はらだ ゆきの）</span></div>
+          <div class="profile-role">整体院 幸の間〜SACHINOMA〜 代表<br>柔道整復師</div>
+        </div>
+
+        <div class="profile-text">
+          <p>はじめまして！代表、原田幸乃(はらだ ゆきの)です。</p>
+          <p>柔道整復師として、約5年間グループ院の接骨院に勤務し、これまで幅広い年代のお客様のお身体と向き合ってきました。施術をするだけでなく、一人ひとりの身体の状態や生活習慣に合わせた施術、トレーニング、ストレッチやセルフケアなどをお伝えしてきました。</p>
+          <p>その中で感じてきたのは、毎日忙しく過ごす方ほど、自分の身体のことを後回しにしてしまうということ。仕事や家事、日々の生活に追われて、なかなか自分の身体をケアする時間が取れない方もたくさんいらっしゃいます。</p>
+          <p>だからこそ、周りを気にせず、自分の身体とゆっくり向き合えるプライベートな空間をつくりたいと思い、「幸の間」を始めました。身体の不調を整えることはもちろん、ここに来る時間が自分を大切にする時間になってほしい。施術を受けて身体が軽くなるだけでなく、気持ちも前向きになり、また明日から頑張ろうと思える。そんな場所でありたいと思っています。</p>
+
+          <div class="profile-subtitle">私について</div>
+          <p>実は、小学1年生から現在までバスケットボールを続けています。身体を動かすことが好きで、スポーツを通して身体の大切さを実感してきました。今後は高校バスケットボールを中心に、スポーツに取り組む学生たちのサポートやトレーナー活動にも力を入れていく予定です。</p>
+          <p>お客様一人ひとりとの出会いを大切にしながら、身体のことを何でも相談できる身近な存在でありたいと思っています。幸の間で、心と身体を整える時間を過ごしていただけたら嬉しいです。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 店舗情報・アクセス -->
+  <section id="access">
+    <h2>ACCESS & INFO<span>サロン情報</span></h2>
+    <div class="info-container">
+      <table class="info-table">
+        <tr>
+          <th>院名</th>
+          <td>整体院 幸の間〜SACHINOMA〜</td>
+        </tr>
+        <tr>
+          <th>場所</th>
+          <td>
+            神奈川県厚木市・愛甲石田駅周辺<br>
+            小田急線 愛甲石田駅から徒歩5分
+            <span class="note-small">※プライベートサロンの為、詳しい住所・部屋番号は、ご予約確定後に個別でご案内致します。</span>
+          </td>
+        </tr>
+        <tr>
+          <th>営業時間</th>
+          <td>9:00〜20:00</td>
+        </tr>
+        <tr>
+          <th>定休日</th>
+          <td>（日）、（水）、（金）17:00まで</td>
+        </tr>
+        <tr>
+          <th>ご予約・区分</th>
+          <td>女性限定・完全予約制<br>公式LINEのみ受付</td>
+        </tr>
+      </table>
+
+      
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer>
+    <div class="footer-links">
+      <a href="https://lin.ee/Rkm3ISp" target="_blank" rel="noopener">公式LINEでご予約</a>
+    </div>
+    <p>&copy; 2026 整体院 幸の間〜SACHINOMA〜 All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
